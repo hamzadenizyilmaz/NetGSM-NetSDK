@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NetGSM-Net | Merkezi İletişim Yönetim Paneli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ana içeriğe atla</a>
+
+  <section id="login-view" class="auth-shell" aria-label="Giriş Ekranı">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <i class="fa-solid fa-comments"></i>
+        </div>
+        <div>
+          <h1>NetGSM-Net</h1>
+          <p class="muted">Merkezi İletişim Yönetim Paneli</p>
+        </div>
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="login-username">Kullanıcı Adı</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-fw fa-user input-icon" aria-hidden="true"></i>
+            <input id="login-username" name="username" type="text" autocomplete="username" required maxlength="64" placeholder="admin">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="login-password">Parola</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-fw fa-lock input-icon" aria-hidden="true"></i>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="••••••••••">
+          </div>
+        </div>
+
+        <div id="login-error" class="alert alert-error hidden" role="alert"></div>
+
+        <button id="login-submit" type="submit" class="btn btn-primary btn-block">
+          <i class="fa-solid fa-fw fa-right-to-bracket" aria-hidden="true"></i>
+          <span>Güvenli Giriş Yap</span>
+        </button>
+      </form>
+
+      <div class="auth-meta">
+        <span><i class="fa-solid fa-fw fa-shield-halved" aria-hidden="true"></i> Güvenli Yönetim Paneli</span>
+        <span>NetGSM-Net</span>
+      </div>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar" aria-label="Ana Navigasyon">
+      <div class="sidebar-header">
+        <div class="brand-mark brand-mark-sm" aria-hidden="true">
+          <i class="fa-solid fa-comments"></i>
+        </div>
+        <div class="sidebar-brand-text">
+          <strong>NetGSM-Net</strong>
+          <span>İletişim Paneli</span>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <div class="nav-group">Genel</div>
+        <button class="nav-item active" data-page="dashboard" type="button">
+          <i class="fa-solid fa-fw fa-chart-line" aria-hidden="true"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="accounts" type="button">
+          <i class="fa-solid fa-fw fa-plug" aria-hidden="true"></i>
+          <span>Hesaplar &amp; Entegrasyon</span>
+        </button>
+
+        <div class="nav-group">İletişim Hizmetleri</div>
+        <button class="nav-item" data-page="sms" type="button">
+          <i class="fa-solid fa-fw fa-comment-sms" aria-hidden="true"></i>
+          <span>SMS Merkezi</span>
+        </button>
+        <button class="nav-item" data-page="otp" type="button">
+          <i class="fa-solid fa-fw fa-key" aria-hidden="true"></i>
+          <span>OTP Merkezi</span>
+        </button>
+        <button class="nav-item" data-page="whatsapp" type="button">
+          <i class="fa-brands fa-fw fa-whatsapp" aria-hidden="true"></i>
+          <span>WhatsApp Merkezi</span>
+        </button>
+        <button class="nav-item" data-page="iys" type="button">
+          <i class="fa-solid fa-fw fa-shield-halved" aria-hidden="true"></i>
+          <span>İYS Merkezi</span>
+        </button>
+        <button class="nav-item" data-page="voice" type="button">
+          <i class="fa-solid fa-fw fa-microphone" aria-hidden="true"></i>
+          <span>Sesli Mesaj Merkezi</span>
+        </button>
+        <button class="nav-item" data-page="fax" type="button">
+          <i class="fa-solid fa-fw fa-fax" aria-hidden="true"></i>
+          <span>Faks Merkezi</span>
+        </button>
+        <button class="nav-item" data-page="telephony" type="button">
+          <i class="fa-solid fa-fw fa-headset" aria-hidden="true"></i>
+          <span>Sabit Telefon &amp; Netsantral</span>
+        </button>
+
+        <div class="nav-group">İzleme &amp; Yönetim</div>
+        <button class="nav-item" data-page="reports" type="button">
+          <i class="fa-solid fa-fw fa-table-list" aria-hidden="true"></i>
+          <span>Raporlar &amp; Dışa Aktarma</span>
+        </button>
+        <button class="nav-item" data-page="webhooks" type="button">
+          <i class="fa-solid fa-fw fa-link" aria-hidden="true"></i>
+          <span>Webhook Yönetimi</span>
+        </button>
+        <button class="nav-item" data-page="errors" type="button">
+          <i class="fa-solid fa-fw fa-circle-exclamation" aria-hidden="true"></i>
+          <span>Hata Kodu Merkezi</span>
+        </button>
+        <button class="nav-item" data-page="admin" type="button">
+          <i class="fa-solid fa-fw fa-sliders" aria-hidden="true"></i>
+          <span>Sistem Yönetimi</span>
+        </button>
+      </nav>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+    <div class="content-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle" class="btn btn-outline btn-icon mobile-only" type="button" aria-label="Menüyü aç veya kapat">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+          <div>
+            <nav class="breadcrumb" aria-label="Konum">
+              <span>NetGSM-Net</span>
+              <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+              <span id="breadcrumb-text">Dashboard</span>
+            </nav>
+            <h2 id="page-title">Dashboard</h2>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="account-picker-wrap">
+            <i class="fa-solid fa-fw fa-building picker-icon" aria-hidden="true"></i>
+            <label for="global-account-select" class="sr-only">Aktif NetGSM Hesabı</label>
+            <select id="global-account-select" aria-label="Aktif NetGSM Hesabı"></select>
+          </div>
+          <span id="env-pill" class="badge badge-sandbox">
+            <i class="fa-solid fa-flask" aria-hidden="true"></i> SANDBOX
+          </span>
+          <span id="killswitch-pill" class="badge badge-danger hidden">
+            <i class="fa-solid fa-fw fa-ban" aria-hidden="true"></i> ACİL DURDURMA AKTİF
+          </span>
+          <span id="user-badge" class="user-chip"></span>
+          <button id="logout-btn" class="btn btn-outline btn-sm" type="button">
+            <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+            <span>Çıkış</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content" tabindex="-1"></main>
+
+      <footer class="footer">
+        <span><i class="fa-solid fa-fw fa-lock" aria-hidden="true"></i> NetGSM-Net | Merkezi İletişim Yönetim Paneli</span>
+        <span id="footer-time" class="mono muted"></span>
+      </footer>
+    </div>
+  </div>
+
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <i class="fa-solid fa-triangle-exclamation text-danger" aria-hidden="true"></i>
+        <h3 id="confirm-title">İşlemi Onayla</h3>
+      </div>
+      <p id="confirm-message" class="muted"></p>
+      <div class="modal-actions">
+        <button id="confirm-cancel" class="btn btn-outline" type="button">İptal</button>
+        <button id="confirm-ok" class="btn btn-danger" type="button">
+          <i class="fa-solid fa-check" aria-hidden="true"></i>
+          <span>Onayla</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
