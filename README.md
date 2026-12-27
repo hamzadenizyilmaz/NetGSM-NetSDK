@@ -1,5 +1,7 @@
 <p align="center">
-  <a href="https://www.bilhost.com/panel/aff.php?aff=37"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/bilhost-koyu.svg"><img src="assets/readme/bilhost-acik.svg" alt="Bilhost" height="36"></picture></a>
+  <a href="https://www.netgsm.com.tr/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/netgsm-koyu.svg"><img src="assets/readme/netgsm-acik.svg" alt="NetGSM" height="64"></picture></a>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.bilhost.com/panel/aff.php?aff=37"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/bilhost-koyu.svg"><img src="assets/readme/bilhost-acik.svg" alt="Bilhost" height="64"></picture></a>
 </p>
 
 <picture>
